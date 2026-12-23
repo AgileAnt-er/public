@@ -1,0 +1,3 @@
+*.zip
+tests/*.png
+__pycache__/
