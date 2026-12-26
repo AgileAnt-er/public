@@ -1,7 +1,6 @@
 const groups={
  houses:{label:'Gebouwen',on:true},
- water:{label:'Stuwweiden',on:true},
- lead:{label:'F02/F08',on:false}
+ water:{label:'Stuwweiden',on:true}
 };
 const objects=[
  ['B01','houses','Pelterweg',[469,281],[430,252],7,'Mogelijk gebouw','Een zwart streepje op het kaartblad van 1848–53 ligt vlak bij een begrenzing. De Atlas der Buurtwegen en Vandermaelen bevestigen hier geen gebouw. In de LiDAR is een lijn door het bos zichtbaar, zonder herkenbaar grondplan.'],
@@ -19,7 +18,7 @@ function paint(){
  }
  rings.innerHTML=objects.map((o,i)=>{
   const active=o.id===selected;
-  const on=groups[o.group].on;
+  const on=groups[o.group]?.on ?? true;
   o.pinButton.hidden=!on;
   for(const btn of [o.pinButton,o.row])btn.setAttribute('aria-pressed',String(active));
   if(!on)return '';
@@ -31,7 +30,9 @@ function paint(){
  }).join('');
 }
 function selectObject(o,focus){
- selected=o.id;groups[o.group].on=true;paint();
+ selected=o.id;
+ if(groups[o.group])groups[o.group].on=true;
+ paint();
  el('evidence').innerHTML='<strong>'+o.id.replace('-',' / ')+' · '+o.name+'</strong><p>'+o.note+'</p><b>'+o.confidence+'</b>';
  el('sheet').alt='Vier kaarten met toelichting voor '+o.name;
  el('sheet').src=plates[o.id];

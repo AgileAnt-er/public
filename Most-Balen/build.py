@@ -17,7 +17,7 @@ s+='</nav><main><h2 id="compare">De Most door de tijd</h2><p>Zoom met het muiswi
 for name,label,initial in [('Left','Links','beverlo'),('Right','Rechts','relief')]:
  s+=f'<label>{label} <select id="{name}">'+''.join(f'<option value="{k}" {"selected" if k==initial else ""}>{v}</option>' for k,v in layers.items())+'</select></label> '
 s+="""
-<button id="swap">Wissel</button><button id="lead" aria-pressed="false">F02/F08 · uit</button> <button id="water" aria-pressed="true">Stuwweiden · aan</button><button id="houses" aria-pressed="true">Gebouwen · aan</button><button id="anb" aria-pressed="false">ANB · uit</button><button id="gps" aria-pressed="false">Gps · uit</button><button id="full" aria-pressed="false">Volledig scherm</button><div id="gpsInfo" hidden><span id="gpsStatus" role="status"></span> <button id="locate" hidden>Centreer op mij</button></div><input id="slide" aria-label="Scheiding tussen beide kaartlagen" type=range value=53 min=0 max=100>
+<button id="swap">Wissel</button><button id="water" aria-pressed="true">Stuwweiden · aan</button><button id="houses" aria-pressed="true">Gebouwen · aan</button><button id="anb" aria-pressed="false">ANB · uit</button><button id="gps" aria-pressed="false">Gps · uit</button><button id="full" aria-pressed="false">Volledig scherm</button><div id="gpsInfo" hidden><span id="gpsStatus" role="status"></span> <button id="locate" hidden>Centreer op mij</button></div><input id="slide" aria-label="Scheiding tussen beide kaartlagen" type=range value=53 min=0 max=100>
 </div>
 <div id="map" tabindex="0" aria-label="Kaarten vergelijken. Zoom met plus en min, verschuif met de pijltjestoetsen en druk op nul voor het volledige gebied.">
 <div class="plane" id="rightPlane"><img id="bottommap" alt="Rechterkaart"><div class="tiles" id="rightTiles"></div></div>
@@ -27,7 +27,7 @@ s+="""
 <div id="list"></div><div id="evidence" aria-live="polite"></div>
 <img id="sheet" alt="Vier kaarten van het geselecteerde object">
 <div id="actions"><button id="match">Vergelijk met LiDAR</button><a id="zoomSheet" download>Download de vier kaarten</a></div>
-<aside>Roze cirkels duiden mogelijke gebouwen aan. Gele lijnen markeren de stuwweiden. Bij S03 is de vroegere indeling onzeker, vandaar de stippellijn. Schakel F02/F08 in om het gezamenlijke onderzoeksgebied in het paars te zien. De roze lijnen op de vergelijkingsbladen geven de ligging bij benadering aan.</aside>
+<aside>Roze cirkels duiden mogelijke gebouwen aan. Gele lijnen markeren de stuwweiden. Bij S03 is de vroegere indeling onzeker, vandaar de stippellijn. De paarse ovaal toont het gezamenlijke onderzoeksgebied F02/F08. De roze lijnen op de vergelijkingsbladen geven de ligging bij benadering aan.</aside>
 <aside>Kies voor de perceelsgrenzen <strong>Atlas der Buurtwegen · detail</strong>. Op de overzichtskaart vind je de wegnummers en de naam Mosthuis.<br>Noorden boven · 2,4 × 2,1 km · Digitaal Vlaanderen Historische kaarten kunnen onderling verschuiven. De kaarten geven geen uitsluitsel over toegangsrechten.</aside>
 <script>
 const zoneData="""+json.dumps(json.loads(Path("registration.json").read_text())["zones"])+""";const plates="""+json.dumps({k:uri('sheets/'+k+'.jpg') for k in ['B01','B02','S01','S02','S03','F02-F08']})+""";const data="""+json.dumps({k:uri(k+'.png') for k in layers})+""";

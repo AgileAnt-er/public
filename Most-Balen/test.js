@@ -62,10 +62,11 @@ for(const k of ['ferraris','vdm','atlasDetail']){
  nodes.fit.onclick()
 }
 console.log('PASS 75 historical tile paths, zoom, panning, independent overview and swap')
-assert(nodes.poiPins.children[5].hidden);
+assert(!nodes.lead);
+assert.strictEqual(nodes.poiPins.children[5].hidden,false);
 assert.equal(nodes.poiRings.innerHTML.match(/<circle/g).length,2);
 assert.equal(nodes.poiRings.innerHTML.match(/<polygon/g).length,3);
-assert(!nodes.poiRings.innerHTML.includes('<ellipse'));
+assert(nodes.poiRings.innerHTML.includes('<ellipse'));
 assert(s.indexOf('id="sheet"')>s.indexOf('id="evidence"'));
 assert(!s.includes('Original ranking 1–8'));
 for(const [i,id] of ['B01','B02','S01','S02','S03','F02-F08'].entries()){
@@ -79,8 +80,9 @@ for(const [i,id] of ['B01','B02','S01','S02','S03','F02-F08'].entries()){
  nodes.poiPins.children[i].onclick();
  assert.equal(nodes.zoomSheet.download,id+'.jpg');
 }
-for(const name of ['houses','water','lead']){
+for(const name of ['houses','water']){
  nodes[name].onclick();assert.equal(nodes[name]['aria-pressed'],'false');
+ assert(!nodes.poiPins.children[5].hidden && nodes.poiRings.innerHTML.includes('<ellipse'));
  nodes[name].onclick();assert.equal(nodes[name]['aria-pressed'],'true')
 }
 nodes.viewer.classList.contains=()=>true;
@@ -89,7 +91,7 @@ nodes.list.children[0].onclick();nodes.match.onclick();assert.equal(nodes.Left.v
 assert(s.includes('#ringS03{stroke-dasharray:8 5}'))
 console.log('PASS all six embedded comparison sheets, markers, default layers, S03 dashes and LiDAR comparison')
 assert(s.includes('lang="nl-BE"')&&s.includes('Links <select')&&s.includes('Rechts <select'));
-for(const key of ['houses','water','lead','anb']){
+for(const key of ['houses','water','anb']){
  nodes[key].onclick();assert(/ · (aan|uit)$/.test(nodes[key].textContent));
  nodes[key].onclick();assert(/ · (aan|uit)$/.test(nodes[key].textContent));
 }
