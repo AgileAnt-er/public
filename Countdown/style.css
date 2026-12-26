@@ -1,4 +1,22 @@
 *{box-sizing:border-box}
+@media(min-width:801px){
+ html:has(.setup){font-size:clamp(13px,min(1.55vw,2.18dvh),32px)}
+ #app:has(.setup){display:grid;min-height:100dvh;grid-template-rows:auto 1fr}
+ body .setup{padding:.45rem 0;min-height:0;width:min(94%,70rem);gap:4vw;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}
+ .setup .brand h1{font-size:min(5.4vw,4.2rem)}
+ .setup .form,.setup .field,.setup .row,.setup .form .row>*{min-width:0}
+ .setup .form .field{grid-template-columns:minmax(0,1fr)}
+ .setup .form>.row>label{flex:1}
+ .setup .form{padding:.7rem 1.4rem}
+ .setup .form .field{gap:.22rem;margin-top:.48rem}
+ .setup .form :is(input,button,select){padding-block:.39em}
+ .setup .form .primary{margin-top:.7rem}
+}
+@media(min-width:801px) and (max-height:620px){
+ .setup .form .field{margin-top:.28rem;gap:.12rem}
+ .setup .form :is(input,button,select){padding-block:.25em}
+ .setup .form .primary{margin-top:.45rem}
+}
 :root{color-scheme:dark;--gold:#ffce70;--edge:#52719d;--ice:#c3d9f7;font:clamp(16px,1.3vw,26px)/1.35 "Segoe UI",sans-serif}
 body{margin:0;color:#fff;background:radial-gradient(ellipse at 50% 43%,#164e90 0%,#0b2d60 41%,#061732 78%);min-height:100dvh}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at center,transparent 0 7vh,#80baff0a 7.1vh calc(7.1vh + 1px));z-index:-1}
@@ -33,7 +51,12 @@ input.tile,.num{width:min(11vw,12vh);font-size:min(4.6vw,5.6vh);padding:0;text-a
 dialog{background:#0b2449;color:white;border:1px solid var(--edge);border-radius:.7rem;width:min(94%,36rem);padding:1.6rem}
 dialog::backdrop{background:#010a1eca}dialog p,dialog h3{margin:.8rem 0}dialog .line{margin:.65rem 0;gap:.5em;flex-wrap:wrap}
 input[type=checkbox]{accent-color:var(--gold);width:1.15em;height:1.15em}input[type=file]{width:100%}
-.error{color:#ffdc95;margin-top:.4em}.compact{font-size:.85rem}.history{max-height:30vh;overflow:auto}.history input{width:5em}
+.error{color:#ffdc95;margin-top:.4em}.compact{font-size:.85rem}.history{max-height:30vh;overflow:auto}.history table{width:100%;table-layout:fixed;border-spacing:0}
+.history th,.history td{padding:.35rem .2rem;overflow-wrap:anywhere;text-align:center}
+.history th:first-child{width:35%;text-align:left}
+.history thead th{position:sticky;top:0;background:#0b2449;color:var(--ice);border-bottom:1px solid var(--edge)}
+.history tbody th{font-weight:400}
+.history input{width:100%;max-width:7rem;text-align:center;padding-inline:.15rem}
 @media(max-height:760px){header{padding-block:.35rem}.actions{margin-top:.7rem}.dial{width:min(40vh,70vw)}.setup{padding:.6rem 0}.field{margin-top:.7rem}.form{padding:1rem 1.5rem}}
 @media(max-width:800px){.setup{display:block;max-width:32rem}.brand .dial,.brand p,.gamehead .logo{display:none}.brand h1{font-size:2.5rem;margin-bottom:1rem}.form{padding:1rem}.entry{grid-template-columns:1fr 1fr}.entry small{grid-column:1/-1}.team{flex-direction:column;gap:0;padding:.3em}.cap{letter-spacing:.05em}.row{gap:.35em}header button{padding:.55em .45em}.gamehead{flex-wrap:wrap;justify-content:center}.choice{font-size:.83rem}}
 .game .dial{width:min(50vh,75vw);margin:1.6vh auto}

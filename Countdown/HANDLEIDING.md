@@ -7,10 +7,17 @@
 3. Kies twee of drie ploegen. Vul de namen en eventuele startpunten in. Bij een herstart kun je de vorige stand als startpunten gebruiken. Kies het format, de puntentelling en de tijd voor elk rondetype. **Instellingen** bevat vier geluidsschakelaars. De app kiest automatisch de bijbehorende mp3 in de map media. Een handmatig gekozen klokopname gaat voor. Kies **Gebruik de vier klokopnames** om terug te schakelen.
 4. Houd kaarten, pen en papier bij de hand. Alles op je scherm is zichtbaar voor de spelers.
 
+## Kaarten trekken
+
+Kies op het startscherm **Handmatig** voor de fysieke kaarten of **Automatisch** om de app te laten trekken. Deze keuze geldt voor het hele spel.
+
+- **Automatische letters** — Klik telkens op Klinker of Medeklinker. Na vijf klinkers of zes medeklinkers wordt de betreffende knop uitgeschakeld. Stap terug verwijdert de laatste letter.
+- **Automatische cijfers** — Kies bijvoorbeeld 2 groot · 4 klein. Eerst verschijnen alleen de zes kaarten. Klik op **Loot doelgetal** zodra iedereen klaar is. Daarna kun je de klok starten. **Nieuw doelgetal** behoudt de zes kaarten. **Opnieuw kiezen** wist ook het doelgetal.
+
 ## Tijdens het spel
 
-- **Letters** — De aangeduide ploeg kiest de kaarten. Wissel indien nodig met **Andere ploeg**. Typ de negen letters achter elkaar. Klik op de tegels om opnieuw in te voeren en selecteer desgewenst alles met Ctrl+A.
-- **Cijfers** — Typ de zes getallen en spring met Tab naar het volgende vak. Klik op **Loot doelgetal** of vul zelf het gele vak in.
+- **Handmatige letters** — De aangeduide ploeg kiest de kaarten. Wissel indien nodig met **Andere ploeg**. Typ de negen letters achter elkaar. Klik op de tegels om opnieuw in te voeren en selecteer desgewenst alles met Ctrl+A.
+- **Handmatige cijfers** — Typ de zes getallen en spring met Tab naar het volgende vak. Klik op **Loot doelgetal** of vul zelf het gele vak in.
 - **Klok** — Start met de knop, Enter vanuit de kaartinvoer of de spatiebalk. Spatie pauzeert en hervat. De wijzer gaat met de klok mee, één omwenteling per minuut. Na afloop blijft de klok staan. Kies **Naar antwoorden** om het grote bord terug te halen.
 - **Tijd wijzigen** — Kies rechtsboven bij **Klok** een duur voor alleen deze ronde. Wijzig de standaard via **Instellingen**. Een lopende klok pauzeert. De nieuwe duur geldt voor de eerstvolgende start van dat rondetype. Een gepauzeerde gewone ronde kan ook tien seconden extra krijgen.
 - **Antwoorden** — Laat eerst alle ploegen hun antwoord opschrijven. Kies een ploeg. Typ elk woord direct in de onderste rij. Ontbrekende letters blijven leeg en het woord levert geen punten op. Bij voldoende letters kun je op het oordeel klikken om het te wijzigen. Bij cijfers kun je direct de mondeling gecontroleerde uitkomst invoeren of **Rekenveld** kiezen. Klik op **Poging toevoegen** of druk op Enter om een poging op te slaan en het veld vrij te maken voor de volgende poging. Ook bij wisselen van ploeg, onthullen of toekennen wordt de invoer bewaard. De beste poging per ploeg telt. De getoonde punten houden rekening met de gekozen spelmodus. Klik op een bewaarde poging met × om ze te verwijderen.

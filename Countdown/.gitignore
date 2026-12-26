@@ -1,3 +1,4 @@
 *.zip
 tests/*.png
 __pycache__/
+.sound-source/

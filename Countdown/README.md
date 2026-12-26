@@ -2,9 +2,21 @@
 
 Zelfstandige Nederlandstalige quiz voor één gedeeld scherm. Open index.html vanuit de uitgepakte map. Je hebt geen server, account, installatie of internet nodig. Zie [handleiding](HANDLEIDING.md) en [spelregels](SPELREGELS.md).
 
+## Marimba Countdown
+
+Alternatieve klokmuziek in vier lengtes. Download de gewenste mp3 en kies het bestand via **Instellingen → Klokopname**.
+
+[30 seconden](Marimba-Countdown-30s.mp3) · [45 seconden](Marimba-Countdown-45s.mp3) · [60 seconden](Marimba-Countdown-60s.mp3) · [90 seconden](Marimba-Countdown-90s.mp3)
+
+Een eigen opname geldt voor alle rondes. Kies **Gebruik de vier klokopnames** om de oorspronkelijke muziek per klokduur te herstellen.
+
 ## Hosting
 
 De uitgepakte bestanden kunnen ook samen in de hoofdmap van een statische website zoals GitHub Pages staan. Gebruik daarvoor een afzonderlijke repository met alleen de quizbestanden. Behoud de map woordenboek met de bronvermelding. Gebruik de lokale map voor offline spelen. De gehoste en lokale versie delen geen spelstanden.
+
+## Automatische trekking
+
+draw.js gebruikt de [Nederlandse Scrabble-verdeling](https://www.scrabblehelper.nl/scrabble-letters) zonder blanco’s. A, E, I, O en U zijn klinkers. Y geldt als medeklinker. IJ gebruikt twee kaarten.
 
 ## Woorden
 

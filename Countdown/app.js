@@ -106,6 +106,7 @@ function times(c){
 }
 function tools(){return `<div class="row compact">${btn("rules","Spelregels","plain")}${btn("options","Instellingen","plain")}${btn("full",document.fullscreenElement?"Verklein":"⛶  Volledig scherm")}</div>`}
 function setup(){
+ cfg.draw??="manual";
  app.innerHTML=`<header><div class="logo">${logo}</div>${tools()}</header>
  <div class="setup"><div class="brand">${dial(cfg.L*1000,cfg.L*1000)}<h1>${logo}</h1><p class="eyebrow">Negen letters · Zes getallen</p></div>
  <div class="form"><div class="line"><h2>Nieuw spel</h2>${g?btn("resume","Spel hervatten"):""}</div>
@@ -113,6 +114,8 @@ function setup(){
  <div class="row">${cfg.names.slice(0,cfg.count).map((n,i)=>`<input data-name="${i}" aria-label="Ploeg ${i+1}" maxlength="24" value="${esc(n)}">`).join("")}</div></div>
  <label class="field starts">Startpunten per ploeg
  <span class="row">${cfg.names.slice(0,cfg.count).map((n,i)=>`<input type="number" min="0" step="1" data-start="${i}" aria-label="Startpunten ploeg ${i+1}" value="${cfg.starts[i]}">`).join("")}</span></label>
+ <div class="field"><label>Kaarten trekken</label>${choices("draw",{manual:"Handmatig",auto:"Automatisch"})}
+ <small>${cfg.draw==="auto"?"Kies per letter de soort en bij cijfers het aantal grote kaarten.":"Trek fysieke kaarten en voer ze zelf in."}</small></div>
  <div class="field"><label>Spelvorm</label>${choices("format",{short:"Kort",normal:"Standaard",long:"Lang",free:"Vrij"})}
  <small>${cfg.format==="free"?"Kies zelf de volgorde en het aantal rondes.":Rules.schedule(cfg.format).length+" rondes inclusief finale"}</small></div>
  <div class="field"><label>Puntentelling</label>${choices("mode",{strict:"Strikt",relaxed:"Relaxed"})}
@@ -138,6 +141,7 @@ function tiles(){
 }
 function board(ready){
  if(g.type==="C"&&ready)return "";
+ if(g.cfg.draw==="auto")ready=false;
  if(g.type!=="N")return ready?`<div class="letters"><div class="board">${tiles()}</div><input id="letters" aria-label="Negen letters" autocomplete="off" value="${g.letters}"></div>`:`<div class="board">${tiles()}</div>`;
  return '<div class="board">'+[...g.cards,g.target].map((v,i)=>{
  const c="tile "+(i===6?"target":"num");
@@ -147,12 +151,24 @@ function board(ready){
 const points=()=>Rules.score(g.type,g.answers,+g.target,g.cfg.mode==="relaxed");
 const eligible=()=>names().map((_,i)=>i).filter(i=>(!g.tie||leaders().includes(i)));
 const actions=(...items)=>'<div class="actions">'+items.join("")+'</div>';
+function drawControls(){
+ const chooser=btn("chooser","Andere ploeg","plain");
+ if(g.type==="L"){
+  const pick=(v,label)=>btn(v?"vowel":"consonant",label,"",Draw.pool(g.letters,v).length?"":"disabled");
+  return actions(chooser,pick(true,"Klinker"),pick(false,"Medeklinker"),
+   btn("undoDraw","Stap terug","plain",g.letters?"":"disabled"),
+   btn("start","▶  Start de klok","primary",g.letters.length===9?"":"disabled"));
+ }
+ if(!g.cards[0])return actions(chooser,...Array.from({length:5},(_,i)=>btn("drawNumbers:"+i,i+" groot · "+(6-i)+" klein")));
+ if(!g.target)return actions(chooser,btn("resetDraw","Opnieuw kiezen"),primary("target","Loot doelgetal"));
+ return actions(chooser,btn("resetDraw","Opnieuw kiezen"),btn("target","Nieuw doelgetal"),primary("start","▶  Start de klok"));
+}
 function stage(){
  const ready=g.phase==="ready",running=g.phase==="running",c=g.type==="C";
  if(ready)return `<div class="prep"><div class="prompt">${c?"De letters verschijnen zodra de klok start.":esc(names()[g.chooser])+" kiest de kaarten"}</div>
  <label class="override">Klok <select id="duration">${[30,45,60,90].map(t=>'<option value="'+t+'" '+(g.duration===1000*t?'selected':'')+'>'+t+' sec</option>').join("")}</select></label>
  ${board(true)}${g.type==="L"?'<div class="board blanks">'+answerTiles("").html+'</div>':""}
- ${actions(!c?btn("chooser","Andere ploeg","plain"):"",g.type==="N"?btn("target","Loot doelgetal"):"",primary("start","▶  Start de klok"))}
+ ${!c&&g.cfg.draw==="auto"?drawControls():actions(!c?btn("chooser","Andere ploeg","plain"):"",g.type==="N"?btn("target","Loot doelgetal"):"",primary("start","▶  Start de klok"))}
  <div class="error" role="alert"></div></div>`;
  let controls;
  if(g.phase==="expired")controls=actions(btn(c?"finalAnswer":"done",c?"Naar oplossing →":"Naar antwoorden →","compact"));
@@ -259,6 +275,7 @@ function render(){
 }
 function error(msg){$(".error").textContent=msg}
 function start(){
+ if(g.type==="N"&&g.cfg.draw==="auto"&&!g.target)return;
  if(g.type==="L"&&g.letters.length!==9)return error("Vul negen letters in.");
  if(g.type==="L"&&g.phase==="ready"&&!/^[^AEIOU]*([AEIOU][^AEIOU]*){3,5}$/.test(g.letters)&&!confirm("Gewoonlijk kies je drie tot vijf klinkers. Toch starten?"))return;
  if(g.type==="N"){
@@ -289,7 +306,14 @@ function dictionary(){
  popup("Eigen woordenlijst",'<p><input id="custom" maxlength="12" placeholder="Woord"></p>'+actions(btn("allow","Toelaten"),btn("block","Uitsluiten"))+'<p id="notice"></p>'+["allowed","blocked"].map((k,i)=>'<h3>'+["Toegelaten","Uitgesloten"][i]+'</h3>'+list[k].map(w=>btn("reset:"+w,esc(w)+" ×","compact")).join(" ")).join("")+'<p class="hint">Klik op een woord om de uitzondering te verwijderen. Woordbron <a href="woordenboek/LICENSE.txt" target="_blank">OpenTaal</a>.</p>')
 }
 function historyPanel(){
- popup("Scores corrigeren",'<p>'+names().map(esc).join(" · ")+'</p><div class="history">'+g.history.map((r,j)=>'<div class="line">'+(j+1)+'. '+labels[r.type]+'<div class="row">'+r.points.map((p,i)=>`<input type="number" min="0" max="99" aria-label="${esc(names()[i])} ronde ${j+1}" data-score="${j}:${i}" value="${p}">`).join("")+'</div></div>').join("")+'</div>'+(g.history.length?actions(primary("saveScores","Opslaan"),btn("undo","Laatste ronde heropenen")):"Nog geen rondes gespeeld."))
+ if(!g.history.length)return popup("Scores corrigeren","Nog geen rondes gespeeld.");
+ const headers=names().map(n=>`<th scope="col">${esc(n)}</th>`).join("");
+ const rows=g.history.map((r,j)=>{
+  const cells=r.points.map((p,i)=>`<td><input type="number" min="0" max="99" aria-label="${esc(names()[i])} ronde ${j+1}" data-score="${j}:${i}" value="${p}"></td>`).join("");
+  return `<tr><th scope="row">${j+1}. ${labels[r.type]}</th>${cells}</tr>`;
+ }).join("");
+ popup("Scores corrigeren",`<div class="history"><table><thead><tr><th scope="col">Ronde</th>${headers}</tr></thead><tbody>${rows}</tbody></table></div>`+
+ actions(primary("saveScores","Opslaan"),btn("undo","Laatste ronde heropenen")))
 }
 function rules(){
  popup("Spelregels",'<h3>Letters</h3><p>Kies negen letters met drie tot vijf klinkers. Maak het langste Nederlandse woord. Elke tegel telt één keer. IJ telt als I en J. Geen eigennamen of afkortingen. Eén punt per letter, 18 voor negen.</p><h3>Cijfers</h3><p>Benader het doel met maximaal zes kaarten. Gebruik +, −, × en ÷ zonder breuken of negatieve tussenstappen. Exact levert 10 punten op. Elke stap boven of onder het doel kost één punt. Vanaf 10 ernaast krijg je nul punten.</p><h3>Punten</h3><p>Strikt beloont alleen de beste geldige antwoorden, ook bij gelijkspel. Relaxed beloont elke geldige prestatie.</p><h3>Conundrum</h3><p>Roep stop en los het anagram op voor 10 punten. Fout? Alle ploegen mogen opnieuw antwoorden.</p><small>Spatie start en stopt de klok. Bij invoer start Enter de ronde.</small>')
@@ -371,7 +395,12 @@ document.addEventListener("click",async e=>{
  case "end":panel.close();return finish();
  case "tie":return prepare("C",true);
  case "chooser":g.chooser=(g.chooser+1)%g.cfg.count;break;
- case "target":g.target=String(100+Math.floor(Math.random()*900));cue(1);break;
+ case "vowel":case "consonant":g.letters+=Draw.letter(g.letters,a==="vowel");break;
+ case "undoDraw":g.letters=g.letters.slice(0,-1);break;
+ case "resetDraw":g.cards=Array(6).fill("");g.target="";break;
+ case "drawNumbers":g.cards=Draw.numbers(i);g.target="";break;
+ case "target":
+ g.target=String(100+Math.floor(Math.random()*900));cue(1);break;
  case "start":return start();
  case "pause":return pause();
  case "extra":g.duration+=10000;g.left+=10000;break;

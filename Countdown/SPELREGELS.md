@@ -1,6 +1,6 @@
 # Countdown · Spelregels
 
-Speel met twee of drie ploegen. De ploegen kiezen om de beurt de kaarten. De assistenten leggen ze op het bord en de presentator voert ze in. **Iedereen speelt elke gewone ronde mee.** Spreek vooraf de bedenktijd af, standaard 30 seconden. Schrijf je antwoord op voordat de tijd om is.
+Speel met twee of drie ploegen. De ploegen kiezen om de beurt de kaarten. Bij handmatig spelen leggen de assistenten de kaarten op het bord en voert de presentator ze in. Bij automatisch spelen trekt de app de gekozen soorten kaarten zonder terugleggen. Elke ronde begint met een volledige set. **Iedereen speelt elke gewone ronde mee.** Spreek vooraf de bedenktijd af, standaard 30 seconden. Schrijf je antwoord op voordat de tijd om is.
 
 | Spel | Letterrondes | Cijferrondes | Finale | Totaal |
 |---|---:|---:|---:|---:|

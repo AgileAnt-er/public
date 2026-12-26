@@ -13,6 +13,24 @@ with sync_playwright() as pw:
  assert p.title()=="Countdown"
  assert p.locator("header .logo").text_content()=="Countdown"
  shot("setup")
+ click("set:draw:auto");click("set:format:free");click("new");click("pick:L")
+ assert not p.locator("#letters").count()
+ for _ in range(5):click("vowel")
+ assert p.locator('[data-a="vowel"]').is_disabled()
+ click("undoDraw");click("vowel")
+ for _ in range(4):click("consonant")
+ shot("automatic")
+ assert len(state("letters"))==9
+ click("start");click("pause");click("done");click("commit");click("next");click("pick:N")
+ click("drawNumbers:2")
+ cards=state("cards")
+ assert sum(int(x)>10 for x in cards)==2 and state("target")==""
+ assert not p.locator('[data-a="start"]').count()
+ p.keyboard.press("Space");assert state("phase")=="ready"
+ click("target");assert state("cards")==cards and 100<=int(state("target"))<=999
+ click("resetDraw");click("drawNumbers:4");assert state("target")==""
+ click("target");click("start");click("pause");click("done");click("commit");click("next");click("end")
+ click("home");click("set:draw:manual")
  click("set:count:3");click("set:format:free");p.fill('[data-start="0"]',"5");p.fill('[data-start="1"]',"3");click("new");click("pick:L")
  assert p.evaluate("totals()")==[5,3,0]
  p.fill("#letters","AARDAPPEL");shot("ready");click("start")
