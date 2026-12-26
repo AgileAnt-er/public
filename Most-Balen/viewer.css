@@ -1,0 +1,78 @@
+#viewer{background:#faf8f0}
+#tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:6px 0}
+#tools label{display:flex;align-items:center;gap:5px;flex:1;min-width:175px;font-size:13px;font-weight:600}
+#tools select{width:0;flex:1;min-width:0}
+#tools button,#tools select{font-size:14px;padding:7px;min-height:36px;margin:0}
+#tools button{white-space:nowrap}
+#tools #full{background:#123b39;color:white}
+#tools #slide{flex:1 0 100%;height:22px;cursor:ew-resize;margin:0;min-width:0}
+#map{overflow:hidden;touch-action:none;user-select:none;cursor:grab;background:#162e32}
+#map:active{cursor:grabbing}
+#map:focus-visible{outline:3px solid #e3a728}
+#map .plane{position:absolute;pointer-events:none;overflow:hidden}
+#map .plane>img,.tiles,#clip{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tiles img{position:absolute;width:20%;height:20%;max-width:none}
+#shapes *{vector-effect:non-scaling-stroke}
+#shapes polygon,#shapes line{stroke-width:2}
+#bar{z-index:3;pointer-events:none}
+#map #scale{z-index:4;font-size:12px;bottom:12px;right:12px}
+#zoomTools{position:absolute;top:10px;left:10px;display:grid;gap:2px;z-index:5;cursor:default}
+#zoomTools button,#factor{width:48px;height:36px;font-size:19px;padding:0;line-height:36px;text-align:center;border:0;background:#123b39ed;color:white;border-radius:4px}
+#zoomTools #fit,#factor{font-size:13px;font-weight:bold}
+#zoomTools button:hover{background:#29685c}
+#status{position:absolute;bottom:12px;left:10px;background:#102e2be0;color:white;font:12px system-ui;padding:4px 8px;pointer-events:none;z-index:4;border-radius:4px}
+#viewer.expanded,#viewer:fullscreen{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:10000;display:flex;flex-direction:column;margin:0;background:#162e32}
+#viewer.expanded #tools,#viewer:fullscreen #tools{background:#faf8f0;padding:6px 12px}
+#viewer.expanded #map,#viewer:fullscreen #map{flex:1;min-height:0;width:100%;aspect-ratio:auto}
+body.mapOnly{overflow:hidden}
+@media(max-width:600px){#tools label{min-width:42%;font-size:11px}#tools button,#tools select{font-size:12px;padding:4px}#zoomTools button,#factor{width:34px;height:30px;line-height:30px}#status{font-size:10px}}
+#map #shapes polygon,#map #shapes polygon.selected{fill:none;stroke:#eaff19;stroke-width:2.5;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
+#map #shapes polygon.selected{stroke:#ff852f;stroke-width:3}
+#map #shapes path{stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 0 1px #000)}
+#map #shapes line{display:none}
+nav{border-bottom:1px solid #b9c9bd;gap:6px 17px}
+#compare{margin:.65em 0 .25em;font-size:clamp(25px,4vw,36px)}
+#compare+p{margin:0 0 10px;font-size:15px}
+#tools label{min-width:170px}
+#meadowRings,#meadowPins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#meadowRings polygon{vector-effect:non-scaling-stroke;stroke:#ffcf24;fill:none;stroke-width:2.4;stroke-dasharray:8 4;filter:drop-shadow(0 0 1px #141710)}
+#meadowRings .chosen{stroke:#ffd323;stroke-dasharray:none;stroke-width:3}
+#meadowPins button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;font:bold 13px system-ui;border:1px solid #fff3b1;padding:3px 6px;background:#ffdc49;color:#173537;border-radius:4px;box-shadow:0 1px 5px #0007}
+#meadowPins button[aria-pressed=true]{outline:2px solid #172e2a}
+#meadowList{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0}
+#meadowList button{text-align:left;font-size:15px}
+#waterNote{font-size:15px;margin:8px 0 12px}
+#match{font-weight:bold;font-size:14px;background:#153b39;color:white}
+#waterTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:18px}
+#waterTitle h3{margin:0;font:normal 23px Georgia}
+#evidence{font-size:15px}
+#list{scroll-margin:20px}
+#notes{border-top:1px solid #8eaaa0;margin:20px 0 44px}
+#notes h2{margin-top:22px}
+#notes p{margin:8px 0 14px}
+#notes details{padding:10px 0;border-top:1px solid #b9c9bd;font-size:15px}
+#notes summary{font-weight:600;cursor:pointer}
+@media(max-width:600px){#meadowList{grid-template-columns:1fr}#meadowPins button{font-size:10px;padding:2px 3px}#tools label{min-width:42%}#waterTitle h3{font-size:20px}}
+#houseRings,#housePins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#houseRings circle{fill:none;stroke:#ff50cb;stroke-width:2.5;stroke-dasharray:6 3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px #351032)}
+#houseRings circle.picked{stroke-dasharray:none}
+#housePins button{position:absolute;pointer-events:auto;background:#861266;color:white;font:bold 13px system-ui;border:1px solid white;padding:3px 6px;transform:translate(-50%,-50%);border-radius:5px}
+#housePins button[aria-pressed=true]{outline:2px solid #ff50cb}
+#houseList{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#houseList button{text-align:left;font-size:15px}
+#houseNote{margin:6px 0;font-size:15px}
+#houseTitle{font:normal 23px Georgia;margin:15px 0 6px}
+@media(max-width:600px){#housePins button{font-size:10px;padding:2px 3px}}
+
+#gpsInfo{flex:1 0 100%;display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.3}
+#tools #gps[aria-pressed=true]{background:#0755b6;color:white;border-color:#064590}
+#tools #locate{font-weight:600;color:#064590}
+#gpsPoint,#gpsPoint i{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+#gpsPoint{z-index:4;background:#187aff2b;box-shadow:inset 0 0 0 1px #1468dcaa}
+#gpsPoint i{top:50%;left:50%;width:18px;height:18px;background:#066aff;border:3px solid white;box-shadow:0 1px 5px #00234d}
+@media(max-height:500px){
+ #viewer.expanded #tools{padding:3px 6px;gap:3px}
+ #viewer.expanded #tools button,#viewer.expanded #tools select{min-height:30px;font-size:12px;padding:3px}
+ #viewer.expanded #tools label{min-width:155px;margin:0}
+ #viewer.expanded #zoomTools{grid-template-columns:repeat(2,auto)}
+}
