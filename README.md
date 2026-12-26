@@ -1,13 +1,11 @@
-# Spellen
+# [Mijn projecten](https://agileant-er.github.io/public/)
 
-## [Countdown](Countdown/)
+## [Countdown spelen](https://agileant-er.github.io/public/Countdown/)
 
-Een Nederlandstalige quiz voor twee of drie ploegen op één gedeeld scherm.
-
-1. [Download de zip](https://github.com/AgileAnt-er/public/archive/refs/heads/main.zip) en pak alles uit.
-2. Open de map **Countdown** en dubbelklik op **index.html**.
-3. Kies de ploegen en druk op **F11** voor volledig scherm.
-
-Het spel werkt offline. Houd de bestanden en submappen van Countdown bij elkaar.
+Een Nederlandstalige quiz voor twee of drie ploegen op één gedeeld scherm. Kies je ploegen en druk op **F11** voor volledig scherm.
 
 [Spelregels](Countdown/SPELREGELS.md) · [Handleiding](Countdown/HANDLEIDING.md)
+
+## [De Most in Balen verkennen](https://agileant-er.github.io/public/Most-Balen/De-Most.html)
+
+Vergelijk historische kaarten met luchtfoto’s en LiDAR. Ontdek de stuwweiden, bekijk de gemarkeerde plekken of toon je eigen locatie op de kaart.

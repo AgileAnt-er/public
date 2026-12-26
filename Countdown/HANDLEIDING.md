@@ -2,7 +2,7 @@
 
 ## Voor de gasten aankomen
 
-1. Pak de hele zip uit. Dubbelklik op **index.html** of op **Start Countdown.cmd** in Windows. Gebruik een recente versie van Edge, Chrome of Firefox.
+1. [Open Countdown](https://agileant-er.github.io/public/Countdown/) in een recente versie van Edge, Chrome of Firefox.
 2. Sluit de televisie of projector aan en dupliceer je scherm. In Windows kies je met **Windows + P** voor **Dupliceren**. Zet de browserzoom op 100% en kies **Volledig scherm**.
 3. Kies twee of drie ploegen. Vul de namen en eventuele startpunten in. Bij een herstart kun je de vorige stand als startpunten gebruiken. Kies het format, de puntentelling en de tijd voor elk rondetype. **Instellingen** bevat vier geluidsschakelaars. De app kiest automatisch de bijbehorende mp3 in de map media. Een handmatig gekozen klokopname gaat voor. Kies **Gebruik de vier klokopnames** om terug te schakelen.
 4. Houd kaarten, pen en papier bij de hand. Alles op je scherm is zichtbaar voor de spelers.
@@ -28,7 +28,7 @@ Kies op het startscherm **Handmatig** voor de fysieke kaarten of **Automatisch**
 
 ## Onderbreken en hervatten
 
-Via **Instellingen → Naar startscherm** kom je bij **Spel hervatten**. De browser bewaart één spel en je eigen woordenlijst lokaal als opslag toegestaan is. Gebruik dezelfde browser, hetzelfde profiel en dezelfde bestandslocatie. Een andere pc, privémodus, verplaatste map of gewiste browsergegevens kunnen een lege spelstand opleveren. De zip bevat geen persoonlijke spelgegevens.
+Via **Instellingen → Naar startscherm** kom je bij **Spel hervatten**. De browser bewaart één spel en je eigen woordenlijst lokaal als opslag toegestaan is. Gebruik dezelfde browser, hetzelfde profiel en hetzelfde webadres. Een andere pc, privémodus, ander webadres of gewiste browsergegevens kunnen een lege spelstand opleveren.
 
 ## Samen meerekenen
 

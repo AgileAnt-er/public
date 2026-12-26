@@ -1,6 +1,6 @@
 # Countdown
 
-Zelfstandige Nederlandstalige quiz voor één gedeeld scherm. Open index.html vanuit de uitgepakte map. Je hebt geen server, account, installatie of internet nodig. Zie [handleiding](HANDLEIDING.md) en [spelregels](SPELREGELS.md).
+[Speel Countdown online](https://agileant-er.github.io/public/Countdown/) met twee of drie ploegen op één scherm. Bekijk de [handleiding](HANDLEIDING.md) en de [spelregels](SPELREGELS.md).
 
 ## Marimba Countdown
 
