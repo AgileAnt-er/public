@@ -5,6 +5,7 @@ global.window = {localStorage:{
   setItem:(key,val)=>store.set(key,val)
 }};
 require('../data.js');
+require('../finales.js');
 require('../words.js');
 const W = window.Words;
 assert.ok(W.check('fiets','fietsklok').valid);
@@ -36,7 +37,8 @@ for (const _ of window.quizPuzzles) {
   assert.equal(answer.length,9);
   assert.notEqual(answer,scrambled);
   assert.deepEqual([...answer].sort(),[...scrambled].sort());
-  assert.deepEqual(W.best(scrambled).filter(w=>w.length===9),[answer]);
+  assert.ok(!W.check(scrambled,scrambled).valid);
+  assert.ok(W.accepts({answer},answer));
   answers.add(answer);
 }
 assert.equal(answers.size,window.quizPuzzles.length);
@@ -46,7 +48,7 @@ let previous;
 for(let cycle=0;cycle<2;cycle++){
  const seen=new Set();
  for(let i=0;i<window.quizPuzzles.length;i++){
-  if(i%10===0){
+  if(i%250===0){
    delete require.cache[require.resolve('../words.js')];
    require('../words.js');
   }
@@ -56,3 +58,19 @@ for(let cycle=0;cycle<2;cycle++){
   previous=answer;seen.add(answer)
  }
 }
+
+const selected=new Set();
+for(const puzzle of window.quizPuzzles){
+ const rack=puzzle.clue.replace(/[^A-Z]/g,"");
+ for(const word of puzzle.chosen){
+  selected.add(word);
+  assert.ok(W.accepts(puzzle,word));
+ }
+ for(const word of puzzle.answers){
+  assert.ok(W.check(word,rack).valid);
+  assert.ok(W.accepts(puzzle,word.toLowerCase()));
+ }
+ assert.ok(!W.accepts(puzzle,rack));
+}
+assert.equal(selected.size,1643);
+assert.equal(window.quizPuzzles.length,1622);

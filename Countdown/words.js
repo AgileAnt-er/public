@@ -71,33 +71,28 @@
     for (const key of allowed) if (fits(key, rack)) found.add(dictionary.get(key) || key);
     return [...found].sort((a,b) => b.length-a.length || a.localeCompare(b,'nl')).slice(0,8);
   }
-  const puzzleKey = "taalgetal.puzzles.v1";
-  let bag = [], last = "";
+  const puzzleKey = "countdown.finales.65.v1";
+  const deck = new Map(window.quizPuzzles.map(p=>[signature(normalize(p.answers[0])),p]));
+  let bag=[], last="";
   try {
-    const saved = JSON.parse(window.localStorage.getItem(puzzleKey));
-    if (saved && Array.isArray(saved.bag)) {
-      bag = saved.bag.filter(w=>window.quizPuzzles.includes(w));
-      // Nieuwe opgaven sluiten achteraan aan op de oorspronkelijke 69.
-      const priorSize = Number.isInteger(saved.size) ? saved.size : 69;
-      bag.push(...window.quizPuzzles.slice(priorSize));
-      last = saved.last;
+    const saved=JSON.parse(window.localStorage.getItem(puzzleKey));
+    if(Array.isArray(saved?.bag)){
+      bag=saved.bag.filter(k=>deck.has(k));
+      last=saved.last;
     }
-  } catch { /* Session-only when local storage is unavailable. */ }
-  function puzzle() {
-    if (!bag.length) bag = [...window.quizPuzzles];
-    const options = bag.length>1 ? bag.filter(w=>w!==last) : bag;
-    last = options[Math.floor(Math.random()*options.length)];
-    bag.splice(bag.indexOf(last),1);
-    try { window.localStorage.setItem(puzzleKey, JSON.stringify({bag,last,size:window.quizPuzzles.length})); } catch {}
-    const answer = last.toUpperCase();
-    const chars = [...answer];
-    for (let i=chars.length-1;i>0;i--) {
-      const j = Math.floor(Math.random()*(i+1));
-      [chars[i],chars[j]] = [chars[j],chars[i]];
-    }
-    if (chars.join('')===answer) chars.push(chars.shift());
-    return {answer, scrambled:chars.join('')};
+  } catch {}
+  function puzzle(){
+    if(!bag.length)bag=[...deck.keys()];
+    let i=Math.floor(Math.random()*bag.length);
+    if(bag.length>1&&bag[i]===last)i=(i+1)%bag.length;
+    last=bag.splice(i,1)[0];
+    try{window.localStorage.setItem(puzzleKey,JSON.stringify({bag,last}))}catch{}
+    const {clue,chosen,answers}=deck.get(last);
+    return {answer:chosen[0],answers,clue,scrambled:clue.replace(/[^A-Z]/g,"")};
   }
-  window.Words = { check, best, puzzle, list, allow:w=>change(w,allowed),
+  function accepts(puzzle,guess){
+    return (puzzle.answers||[puzzle.answer]).some(w=>normalize(w)===normalize(guess));
+  }
+  window.Words = { check, best, puzzle, accepts, list, allow:w=>change(w,allowed),
     block:w=>change(w,blocked), reset:w=>change(w) };
 })();

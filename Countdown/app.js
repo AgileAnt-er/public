@@ -249,7 +249,12 @@ function solution(){
  const words=Words.best(g.letters);
  return '<h2>Uit de woordenlijst</h2>'+(words.length?words.map(w=>esc(w)+" <small>"+w.length+"</small>").join("　"):"Geen woorden gevonden.")
  }
- if(g.type==="C")return '<h2>De oplossing</h2><strong>'+esc(g.puzzle.answer)+'</strong>';
+ if(g.type==="C"){
+ const p=g.puzzle,accepted=p.answers||[p.answer];
+ const shown=accepted.find(a=>Words.accepts({answer:a},p.solved||p.answer))||p.answer;
+ const other=accepted.filter(a=>a!==shown);
+ return '<h2>De oplossing</h2><strong>'+esc(shown)+'</strong>'+(other.length?'<br><small>Ook geldig · '+other.map(esc).join(" · ")+'</small>':"")
+ }
  const s=Numbers.solve(g.cards.map(Number),+g.target);
  return '<h2>'+(s.value==g.target?"Exact bereikt":"Dichtst mogelijk · afwijking "+Math.abs(s.value-g.target))+'</h2>'+(s.steps.join("<br>")||s.value)
 }
@@ -340,7 +345,7 @@ document.addEventListener("input",e=>{
  }
  if(el.id==="guess"){
  const word=el.value.trim().toUpperCase().replaceAll("Ĳ","IJ").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
- $("#verdict").innerHTML=!word?"":word===g.puzzle.answer?primary("right:"+d.team,"Juist · 10 punten"):btn("wrong:"+d.team,"Fout")
+ $("#verdict").innerHTML=!word?"":Words.accepts(g.puzzle,word)?primary("right:"+d.team,"Juist · 10 punten"):btn("wrong:"+d.team,"Fout")
  }
 });
 document.addEventListener("change",e=>{
@@ -433,7 +438,7 @@ document.addEventListener("click",async e=>{
  case "buzz":
  popup(esc(names()[i]),'<p>Typ het antwoord. Bij een fout gaat de klok verder.</p><input id="guess" data-team="'+i+'" maxlength="12" placeholder="Antwoord" autocomplete="off"><p id="verdict"></p>');
  $("#guess").focus();return;
- case "right":panel.close();g.answers[i].valid=true;g.phase="reveal";g.shown=true;break;
+ case "right":g.puzzle.solved=$("#guess").value.trim().toUpperCase();panel.close();g.answers[i].valid=true;g.phase="reveal";g.shown=true;break;
  case "wrong":panel.close();return play();
  case "finalAnswer":g.phase="reveal";g.shown=true;break;
  case "show":if(g.phase==="answers")record();if(g.type!=="L")g.phase="reveal";g.shown=true;break;

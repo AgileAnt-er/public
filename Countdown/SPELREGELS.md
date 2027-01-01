@@ -37,7 +37,7 @@ Bij doelgetal 155 leveren 154 en 156 elk 9 punten op. Voor 152 krijg je 7 punten
 
 ## Finale · Conundrum
 
-Herschik alle negen letters tot één woord. Roep **‘Stop!’** zodra je het weet. De presentator stopt de klok en laat de snelste ploeg antwoorden. Bij een fout loopt de klok weer door. Ook de ploeg die fout antwoordde mag opnieuw proberen.
+Herschik alle negen letters tot één woord. Bij meerdere oplossingen telt elk negenletterwoord uit de meegeleverde spelwoordenlijst met precies dezelfde letters. Roep **‘Stop!’** zodra je het weet. De presentator stopt de klok en laat de snelste ploeg antwoorden. Bij een fout loopt de klok weer door. Ook de ploeg die fout antwoordde mag opnieuw proberen.
 
 In beide spelmodi krijgt de eerste ploeg met het juiste antwoord **10 punten**. Raadt niemand het woord op tijd, dan blijft de stand gelijk.
 
